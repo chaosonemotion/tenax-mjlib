@@ -21,7 +21,6 @@ abstractions targeting STM32G4.
   Python bindings.
 - `mjlib/telemetry/` — binary data recording / playback with snappy
   compression, schema system, JSON export, Python reader.
-- `mjlib/imgui/` — ImGui integration for visualization.
 
 ## Building
 

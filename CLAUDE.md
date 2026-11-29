@@ -46,7 +46,6 @@ All code lives under `mjlib/` with these modules:
 - **`micro/`** - Embedded/microcontroller layer: static allocation (pool_ptr, static_vector), async primitives without std::future, command manager, persistent config over flash
 - **`multiplex/`** - Communication protocol for embedded networks: frame-based protocol over RS-485/SocketCAN/FDCAN-USB, register-based RPC, client/server implementations. Python bindings included.
 - **`telemetry/`** - Binary data recording and playback with snappy compression, schema system, JSON export. Python reader included.
-- **`imgui/`** - ImGui integration for visualization
 
 ### Key Architectural Patterns
 
