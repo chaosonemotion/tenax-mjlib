@@ -13,16 +13,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: removed the gl3w, glfw, imgui and
+# implot packages with the unused mjlib/imgui module.
 
 load("//tools/workspace/bazel_deps:repository.bzl", "bazel_deps_repository")
 load("//tools/workspace/bazel:repository.bzl", "bazel_repository")
 load("//tools/workspace/bazel_toolchain:repository.bzl", "bazel_toolchain_repository")
 load("//tools/workspace/clipp:repository.bzl", "clipp_repository")
 load("//tools/workspace/function2:repository.bzl", "function2_repository")
-load("//tools/workspace/gl3w:repository.bzl", "gl3w_repository")
-load("//tools/workspace/glfw:repository.bzl", "glfw_repository")
-load("//tools/workspace/imgui:repository.bzl", "imgui_repository")
-load("//tools/workspace/implot:repository.bzl", "implot_repository")
 load("//tools/workspace/rules_mbed:repository.bzl", "rules_mbed_repository")
 
 def add_default_repositories():
@@ -38,11 +37,3 @@ def add_default_repositories():
         clipp_repository(name = "com_github_muellan_clipp")
     if not native.existing_rule("function2"):
         function2_repository()
-    if not native.existing_rule("gl3w"):
-        gl3w_repository(name = "gl3w")
-    if not native.existing_rule("glfw"):
-        glfw_repository(name = "glfw")
-    if not native.existing_rule("imgui"):
-        imgui_repository(name = "imgui")
-    if not native.existing_rule("implot"):
-        implot_repository(name = "implot")

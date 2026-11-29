@@ -13,6 +13,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Tenax Motion, 2026: the default mbed target is the
+# STM32G474, the only processor Tenax Motion builds for.
 
 BAZEL_VERSION = "7.4.1"
 BAZEL_VERSION_SHA = "c97f02133adce63f0c28678ac1f21d65fa8255c80429b588aeeba8a1fac6202b"
@@ -50,9 +53,8 @@ load("@com_github_mjbots_rules_mbed//:rules.bzl", mbed_register = "mbed_register
 load("@com_github_mjbots_rules_mbed//tools/workspace/mbed:repository.bzl", "mbed_repository")
 
 mbed_register(
-    # Pick a random target to test against.
     config = {
-        "mbed_target": "targets/TARGET_STM/TARGET_STM32F4/TARGET_STM32F446xE/TARGET_NUCLEO_F446ZE",
+        "mbed_target": "targets/TARGET_STM/TARGET_STM32G4/TARGET_STM32G474xE/TARGET_NUCLEO_G474RE",
         "mbed_config": {
         },
     }
