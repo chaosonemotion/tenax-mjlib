@@ -11,9 +11,6 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-//
-// Modified by Tenax Motion, 2026: one server can answer on several
-// IDs, one register map per ID (AddServer), each with its own tunnels.
 
 #pragma once
 
@@ -84,10 +81,6 @@ class MicroServer : public Format {
     int buffer_size = 256;
     int max_tunnel_streams = 1;
     uint8_t default_id = 1;
-
-    /// The total number of register maps, including the one passed to
-    /// Start.  Each one after the first is added with AddServer.
-    int max_servers = 1;
   };
 
   MicroServer(micro::Pool*, MicroDatagramServer*, const Options&);
@@ -95,26 +88,9 @@ class MicroServer : public Format {
 
   /// Allocate a "tunnel", where an AsyncStream is tunneled over the
   /// multiplex connection.
-  ///
-  /// @param server if given, is a server that is (or will be) added
-  /// with AddServer: the tunnel is then channel @p id of that
-  /// server's ID rather than of the ID in config(), as if it were a
-  /// separate device.  Each ID has its own channel numbers.
-  micro::AsyncStream* MakeTunnel(uint32_t id,
-                                 const Server* server = nullptr);
+  micro::AsyncStream* MakeTunnel(uint32_t id);
 
   void Start(Server*);
-
-  /// Also answer frames sent to `*id` with `server`, as if it were a
-  /// separate device.  `id` is read for every frame, so it may point
-  /// into persistent configuration.  Its ID has the tunnels made
-  /// with `server`; if there are none, tunnel subframes in its frames
-  /// are ignored.  A broadcast frame is given to every server, and
-  /// only the server passed to Start may reply to it or is given its
-  /// tunnel subframes.  When two IDs match, the one in config() wins.
-  ///
-  /// At most Options::max_servers - 1 may be added.
-  void AddServer(const uint8_t* id, Server* server);
 
   void Poll();
 
